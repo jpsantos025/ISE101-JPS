@@ -1,28 +1,9 @@
 import { useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
 import type { Announcement } from '../../types/announcement';
+import { announcements as initialAnnouncements } from '../data/announcements';
 import AnnouncementCard from './AnnouncementCard';
-
-const initialAnnouncements: Announcement[] = [
-  {
-    id: 'ANN-001',
-    title: 'Enrollment Reminder',
-    category: 'Academic',
-    read: false,
-  },
-  {
-    id: 'ANN-002',
-    title: 'Sports Festival Announcement',
-    category: 'Events',
-    read: false,
-  },
-  {
-    id: 'ANN-003',
-    title: 'Campus Clean-up Drive',
-    category: 'Community',
-    read: true,
-  },
-];
 
 export default function AnnouncementPanel() {
   const [announcements, setAnnouncements] = useState<Announcement[]>(initialAnnouncements);
@@ -53,6 +34,7 @@ export default function AnnouncementPanel() {
             category={item.category}
             read={item.read}
             onMarkRead={() => toggleAnnouncementRead(item.id)}
+            onOpen={() => router.push(`/announcements/${item.id}`)}
           />
         )}
         scrollEnabled={false}

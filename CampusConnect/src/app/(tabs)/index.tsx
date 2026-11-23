@@ -1,27 +1,12 @@
 import { useRef } from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
-import type { Announcement } from '../../types/announcement';
-import { getUnreadAnnouncements } from '../../services/announcementUtils';
-import ActionButton from '../components/ActionButton';
-import AnnouncementPanel from '../components/AnnouncementPanel';
-import SectionHeading from '../components/SectionHeading';
+import { getUnreadAnnouncements } from '../../../services/announcementUtils';
+import { announcements as sampleAnnouncements } from '../../data/announcements';
+import ActionButton from '../../components/ActionButton';
+import AnnouncementPanel from '../../components/AnnouncementPanel';
+import SectionHeading from '../../components/SectionHeading';
 
-const sampleAnnouncements: Announcement[] = [
-  {
-    id: 'a1',
-    title: 'Enrollment reminders',
-    category: 'Academic',
-    read: false,
-  },
-  {
-    id: 'a2',
-    title: 'Campus orientation',
-    category: 'Events',
-    read: true,
-  },
-];
-
-const campusSeal = require('../../assets/images/santa-rita-college-seal.webp');
+const campusSeal = require('../../../assets/images/santa-rita-college-seal.webp');
 
 export default function HomeScreen() {
   const scrollViewRef = useRef<any>(null);

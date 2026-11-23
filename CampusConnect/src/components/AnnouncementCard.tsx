@@ -5,6 +5,7 @@ type AnnouncementCardProps = {
   category: string;
   read: boolean;
   onMarkRead: () => void;
+  onOpen: () => void;
 };
 
 export default function AnnouncementCard({
@@ -12,17 +13,25 @@ export default function AnnouncementCard({
   category,
   read,
   onMarkRead,
+  onOpen,
 }: AnnouncementCardProps) {
   const statusLabel = read ? 'Read' : 'Unread';
   const buttonLabel = read ? 'Mark as Unread' : 'Mark as Read';
 
   return (
     <View style={styles.card}>
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.category}>{category}</Text>
-      <Text style={[styles.status, read ? styles.statusRead : styles.statusUnread]}>
-        Status: {statusLabel}
-      </Text>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Open ${title}`}
+        onPress={onOpen}
+        style={({ pressed }) => [styles.details, pressed && styles.cardPressed]}
+      >
+        <Text style={styles.title}>{title}</Text>
+        <Text style={styles.category}>{category}</Text>
+        <Text style={[styles.status, read ? styles.statusRead : styles.statusUnread]}>
+          Status: {statusLabel}
+        </Text>
+      </Pressable>
 
       <Pressable
         accessibilityRole="button"
@@ -54,6 +63,14 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
+  },
+  details: {
+    margin: -16,
+    marginBottom: 0,
+    padding: 16,
+  },
+  cardPressed: {
+    opacity: 0.86,
   },
   title: {
     fontSize: 16,
