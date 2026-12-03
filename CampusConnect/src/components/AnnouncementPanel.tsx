@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { router } from 'expo-router';
 import type { Announcement } from '../../types/announcement';
 import { announcements as initialAnnouncements } from '../data/announcements';
 import AnnouncementCard from './AnnouncementCard';
@@ -33,8 +32,8 @@ export default function AnnouncementPanel() {
             title={item.title}
             category={item.category}
             read={item.read}
+            announcementId={item.id}
             onMarkRead={() => toggleAnnouncementRead(item.id)}
-            onOpen={() => router.push(`/announcements/${item.id}`)}
           />
         )}
         scrollEnabled={false}

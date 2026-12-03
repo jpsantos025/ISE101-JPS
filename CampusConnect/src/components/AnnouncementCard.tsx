@@ -1,11 +1,12 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Link } from 'expo-router';
 
 type AnnouncementCardProps = {
   title: string;
   category: string;
   read: boolean;
   onMarkRead: () => void;
-  onOpen: () => void;
+  announcementId: string;
 };
 
 export default function AnnouncementCard({
@@ -13,25 +14,32 @@ export default function AnnouncementCard({
   category,
   read,
   onMarkRead,
-  onOpen,
+  announcementId,
 }: AnnouncementCardProps) {
   const statusLabel = read ? 'Read' : 'Unread';
   const buttonLabel = read ? 'Mark as Unread' : 'Mark as Read';
 
   return (
     <View style={styles.card}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`Open ${title}`}
-        onPress={onOpen}
-        style={({ pressed }) => [styles.details, pressed && styles.cardPressed]}
+      <Link
+        href={{
+          pathname: '/(tabs)/announcements/[id]',
+          params: { id: announcementId },
+        }}
+        asChild
       >
-        <Text style={styles.title}>{title}</Text>
-        <Text style={styles.category}>{category}</Text>
-        <Text style={[styles.status, read ? styles.statusRead : styles.statusUnread]}>
-          Status: {statusLabel}
-        </Text>
-      </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Open ${title}`}
+          style={({ pressed }) => [styles.details, pressed && styles.cardPressed]}
+        >
+          <Text style={styles.title}>{title}</Text>
+          <Text style={styles.category}>{category}</Text>
+          <Text style={[styles.status, read ? styles.statusRead : styles.statusUnread]}>
+            Status: {statusLabel}
+          </Text>
+        </Pressable>
+      </Link>
 
       <Pressable
         accessibilityRole="button"

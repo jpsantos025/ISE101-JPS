@@ -1,4 +1,5 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
 
 export default function ProfileScreen() {
   return (
@@ -26,6 +27,14 @@ export default function ProfileScreen() {
             Profile and app settings will be available in a future module.
           </Text>
         </View>
+
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.back()}
+          style={styles.backButton}
+        >
+          <Text style={styles.backButtonText}>Back to Previous Screen</Text>
+        </Pressable>
       </View>
     </ScrollView>
   );
@@ -83,5 +92,16 @@ const styles = StyleSheet.create({
     color: '#526070',
     fontSize: 14,
     lineHeight: 20,
+  },
+  backButton: {
+    backgroundColor: '#2563EB',
+    borderRadius: 10,
+    alignItems: 'center',
+    marginTop: 18,
+    paddingVertical: 12,
+  },
+  backButtonText: {
+    color: '#FFFFFF',
+    fontWeight: '700',
   },
 });

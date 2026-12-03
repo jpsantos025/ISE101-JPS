@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
 import { getUnreadAnnouncements } from '../../../services/announcementUtils';
 import { announcements as sampleAnnouncements } from '../../data/announcements';
 import ActionButton from '../../components/ActionButton';
@@ -39,6 +40,13 @@ export default function HomeScreen() {
             label="View All Announcements"
             onPress={handleViewAllAnnouncements}
             accessibilityLabel="View all announcements"
+          />
+
+          <ActionButton
+            label="Open Student Profile"
+            onPress={() => router.push('/(tabs)/profile')}
+            accessibilityLabel="Open student profile"
+            style={styles.profileButton}
           />
 
           <Image
@@ -121,6 +129,9 @@ const styles = StyleSheet.create({
     marginTop: 18,
     alignSelf: 'center',
     backgroundColor: '#FFFFFF',
+  },
+  profileButton: {
+    marginTop: 12,
   },
   card: {
     width: '100%',
