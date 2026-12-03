@@ -6,12 +6,14 @@ import { announcements as sampleAnnouncements } from '../../data/announcements';
 import ActionButton from '../../components/ActionButton';
 import AnnouncementPanel from '../../components/AnnouncementPanel';
 import SectionHeading from '../../components/SectionHeading';
+import { useAnnouncementContext } from '@/context/AnnouncementContext';
 
 const campusSeal = require('../../../assets/images/santa-rita-college-seal.webp');
 
 export default function HomeScreen() {
   const scrollViewRef = useRef<any>(null);
   const unread = getUnreadAnnouncements(sampleAnnouncements);
+  const { submittedCount } = useAnnouncementContext();
 
   const handleViewAllAnnouncements = () => {
     scrollViewRef.current?.scrollTo({ y: 520, animated: true });
@@ -49,6 +51,13 @@ export default function HomeScreen() {
             style={styles.profileButton}
           />
 
+          <ActionButton
+            label="Submit an Announcement"
+            onPress={() => router.push('/announcements/submit')}
+            accessibilityLabel="Open announcement submission form"
+            style={styles.submitButton}
+          />
+
           <Image
             source={campusSeal}
             accessibilityLabel="Santa Rita College seal"
@@ -67,6 +76,7 @@ export default function HomeScreen() {
 
           <Text style={styles.info}>Total Announcements: {sampleAnnouncements.length}</Text>
           <Text style={styles.info}>Unread Announcements: {unread.length}</Text>
+          <Text style={styles.info}>Submitted Drafts: {submittedCount}</Text>
 
           {unread.map((item) => (
             <Text key={item.id} style={styles.item}>
@@ -131,6 +141,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   profileButton: {
+    marginTop: 12,
+  },
+  submitButton: {
     marginTop: 12,
   },
   card: {
