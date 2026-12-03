@@ -17,6 +17,12 @@ export default function AnnouncementsScreen() {
           onPress={() => router.push('/announcements/submit')}
           accessibilityLabel="Open announcement submission form"
         />
+        <ActionButton
+          label="View Remote Announcements"
+          onPress={() => router.push('/announcements/remote')}
+          accessibilityLabel="Open remote announcements"
+          style={styles.remoteButton}
+        />
       </View>
       <AnnouncementPanel />
     </ScrollView>
@@ -40,5 +46,8 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
     marginBottom: 10,
+  },
+  remoteButton: {
+    marginTop: 12,
   },
 });
